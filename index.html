@@ -11,34 +11,16 @@ body {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   min-height: 100vh; font-family: 'Segoe UI', sans-serif;
 }
-#game-outer {
-  width: 390px; max-width: 100vw;
-  border-radius: 20px; overflow: hidden;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
-}
-#hud {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 18px; background: linear-gradient(90deg,#1a4a0a,#2d6e1a);
-  font-size: 14px; font-weight: bold; color: #d0f0a0;
-}
-#level-badge {
-  background: linear-gradient(135deg,#f0c000,#e08000);
-  color: #fff; padding: 3px 14px; border-radius: 20px; font-size: 13px;
-}
+#game-outer { width: 390px; max-width: 100vw; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.6); }
+#hud { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; background: linear-gradient(90deg,#1a4a0a,#2d6e1a); font-size: 14px; font-weight: bold; color: #d0f0a0; }
+#level-badge { background: linear-gradient(135deg,#f0c000,#e08000); color: #fff; padding: 3px 14px; border-radius: 20px; font-size: 13px; }
 #timer-bar-wrap { width: 100%; height: 7px; background: #0a2a00; }
 #timer-bar { height: 7px; background: linear-gradient(90deg,#40e000,#a0ff40); width: 100%; transition: background 0.3s; }
-#special-bar-wrap {
-  padding: 5px 18px 3px; background: #1a3a0a;
-  display: flex; align-items: center; gap: 8px; font-size: 12px; color: #a0d060; font-weight: bold;
-}
+#special-bar-wrap { padding: 5px 18px 3px; background: #1a3a0a; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #a0d060; font-weight: bold; }
 #special-gauge-bg { flex: 1; height: 9px; background: #0a2000; border-radius: 5px; overflow: hidden; }
 #special-gauge { height: 9px; background: linear-gradient(90deg,#ff8000,#ffcc00); width: 0%; border-radius: 5px; transition: width 0.2s; }
 #special-buttons { display: flex; width: 100%; padding: 5px 8px; background: #152a08; gap: 6px; }
-.sp-btn {
-  flex: 1; padding: 6px 4px; border: none; border-radius: 8px;
-  font-size: 11px; font-weight: bold; cursor: pointer; opacity: 0.35;
-  transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
-}
+.sp-btn { flex: 1; padding: 6px 4px; border: none; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; opacity: 0.35; transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s; }
 .sp-btn.ready { opacity: 1; box-shadow: 0 0 8px rgba(255,200,0,0.6); }
 .sp-btn:active { transform: scale(0.95); }
 #btn-slow { background: linear-gradient(135deg,#40a0ff,#0060cc); color: #fff; }
@@ -46,70 +28,29 @@ body {
 #btn-auto { background: linear-gradient(135deg,#40e060,#008030); color: #fff; }
 #game-wrap { position: relative; width: 100%; }
 canvas { display: block; width: 100%; cursor: crosshair; }
-#level-up-msg {
-  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(135deg,#ff8000,#ffcc00); color: #fff;
-  padding: 6px 20px; border-radius: 20px; font-size: 14px; font-weight: bold;
-  opacity: 0; pointer-events: none; transition: opacity 0.3s; white-space: nowrap;
-}
-#special-msg {
-  position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
-  color: #fff; padding: 5px 16px; border-radius: 20px; font-size: 13px;
-  opacity: 0; pointer-events: none; transition: opacity 0.3s; white-space: nowrap; font-weight: bold;
-}
-.overlay {
-  position: absolute; inset: 0; background: rgba(10,30,5,0.93);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  overflow-y: auto; padding: 16px 0;
-}
+#level-up-msg { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg,#ff8000,#ffcc00); color: #fff; padding: 6px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; pointer-events: none; transition: opacity 0.3s; white-space: nowrap; }
+#special-msg { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); color: #fff; padding: 5px 16px; border-radius: 20px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.3s; white-space: nowrap; font-weight: bold; }
+.overlay { position: absolute; inset: 0; background: rgba(10,30,5,0.93); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow-y: auto; padding: 16px 0; }
 .overlay h2 { font-size: 22px; color: #d0f080; }
 .overlay p { font-size: 13px; color: #90c060; text-align: center; padding: 0 10px; }
-.btn {
-  background: linear-gradient(135deg,#7ab020,#4a8000); color: #fff; border: none;
-  padding: 11px 28px; border-radius: 24px; font-size: 15px; cursor: pointer; font-weight: bold;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: transform 0.1s;
-}
+.btn { background: linear-gradient(135deg,#7ab020,#4a8000); color: #fff; border: none; padding: 11px 28px; border-radius: 24px; font-size: 15px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: transform 0.1s; }
 .btn:hover { transform: scale(1.05); }
 #final-score { font-size: 52px; font-weight: bold; color: #ffcc00; text-shadow: 0 0 20px rgba(255,200,0,0.6); }
-.color-btn {
-  width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: all 0.2s;
-}
+.color-btn { width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: all 0.2s; }
 .color-btn.selected { border-color: #fff; box-shadow: 0 0 8px rgba(255,255,255,0.6); }
-.hat-btn {
-  padding: 7px 13px; border: 2px solid #3a6a20; border-radius: 8px;
-  background: #1a3a0a; color: #d0f080; cursor: pointer; font-size: 15px; transition: all 0.2s;
-}
+.hat-btn { padding: 7px 13px; border: 2px solid #3a6a20; border-radius: 8px; background: #1a3a0a; color: #d0f080; cursor: pointer; font-size: 15px; transition: all 0.2s; }
 .hat-btn.selected { border-color: #ffcc00; background: #2a5a10; }
-
-/* プレビューアイコン：つぶれ防止 */
-#preview-wrap {
-  width: 110px; height: 110px; border-radius: 50%;
-  background: radial-gradient(circle,#2a5a10,#0a2a05);
-  display: flex; align-items: center; justify-content: center;
-  border: 3px solid #4a8a20; flex-shrink: 0;
-}
-#preview-img {
-  width: 100px; height: 100px;
-  object-fit: contain; /* ← つぶれ防止 */
-  object-position: center;
-}
-
+#preview-wrap { width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle,#2a5a10,#0a2a05); display: flex; align-items: center; justify-content: center; border: 3px solid #4a8a20; flex-shrink: 0; }
+#preview-img { width: 100px; height: 100px; object-fit: contain; object-position: center; }
 #ranking-table { width: 92%; border-collapse: collapse; font-size: 13px; }
 #ranking-table th { background: #1a4a0a; color: #a0d060; padding: 6px 8px; text-align: center; }
 #ranking-table td { padding: 6px 8px; text-align: center; border-bottom: 1px solid #2a5a10; color: #d0f0a0; }
 #ranking-table tr:nth-child(1) td { color: #ffcc00; font-weight: bold; font-size: 15px; }
 #ranking-table tr:nth-child(2) td { color: #c0c0c0; font-weight: bold; }
 #ranking-table tr:nth-child(3) td { color: #cd7f32; font-weight: bold; }
-#new-record-msg {
-  font-size: 17px; font-weight: bold; color: #ffcc00;
-  animation: pulse 0.6s ease-in-out infinite alternate;
-}
+#new-record-msg { font-size: 17px; font-weight: bold; color: #ffcc00; animation: pulse 0.6s ease-in-out infinite alternate; }
 @keyframes pulse { from{opacity:1} to{opacity:0.3} }
-#name-input-wrap { display: flex; gap: 8px; align-items: center; }
-#name-input {
-  padding: 7px 14px; border-radius: 8px; border: 2px solid #4a8a20;
-  background: #1a3a0a; color: #d0f0a0; font-size: 14px; width: 150px;
-}
+#name-input { padding: 7px 14px; border-radius: 8px; border: 2px solid #4a8a20; background: #1a3a0a; color: #d0f0a0; font-size: 14px; width: 150px; }
 </style>
 </head>
 <body>
@@ -134,7 +75,6 @@ canvas { display: block; width: 100%; cursor: crosshair; }
     <canvas id="canvas" width="390" height="500"></canvas>
     <div id="level-up-msg">⬆ レベルアップ！</div>
     <div id="special-msg"></div>
-
     <div class="overlay" id="customize-overlay">
       <h2>🦎 フトアゴをカスタマイズ！</h2>
       <div id="preview-wrap"><img id="preview-img" src="futoago.png" alt="futoago"></div>
@@ -154,12 +94,9 @@ canvas { display: block; width: 100%; cursor: crosshair; }
         <button class="hat-btn" onclick="selectHat('glasses',this)">🕶️</button>
       </div>
       <p style="margin-top:2px;">プレイヤー名</p>
-      <div id="name-input-wrap">
-        <input id="name-input" type="text" maxlength="8" placeholder="なまえを入れてね">
-      </div>
+      <input id="name-input" type="text" maxlength="8" placeholder="なまえを入れてね">
       <button class="btn" onclick="startGame()">🎮 ゲームスタート！</button>
     </div>
-
     <div class="overlay" id="gameover-overlay" style="display:none;">
       <h2>⏰ タイムアップ！</h2>
       <p>最終スコア</p>
@@ -181,7 +118,7 @@ canvas { display: block; width: 100%; cursor: crosshair; }
 <script>
 const canvas=document.getElementById('canvas');
 const ctx=canvas.getContext('2d');
-const W=390, H=500, GAME_TIME=30, SPECIAL_MAX=10;
+const W=390,H=500,GAME_TIME=30,SPECIAL_MAX=10;
 let score=0,level=1,bugs=[],tongue=null,running=false;
 let timeLeft=GAME_TIME,timerInterval=null,specialGauge=0;
 let slowActive=false,wideActive=false,autoActive=false;
@@ -191,13 +128,22 @@ let particles=[];
 let bgOffset=0;
 const MAX_PARTICLES=40;
 
-const imgs={};
+// フトアゴ画像
+const lizImgs={};
 ['futoago','futoago_cap','futoago_crown','futoago_glasses'].forEach(n=>{
-  const img=new Image();img.src=n+'.png';imgs[n]=img;
+  const img=new Image();img.src=n+'.png';lizImgs[n]=img;
 });
 function getCurrentImg(){
   const map={none:'futoago',cap:'futoago_cap',crown:'futoago_crown',glasses:'futoago_glasses'};
-  return imgs[map[selectedHat]];
+  return lizImgs[map[selectedHat]];
+}
+
+// 虫画像5種類を事前ロード
+const bugImgs=[];
+for(let i=1;i<=5;i++){
+  const img=new Image();
+  img.src='bug'+i+'.png';
+  bugImgs.push(img);
 }
 
 let liz={x:W/2-70,y:H-150,vx:1.3,vy:0.5,w:140,h:140};
@@ -273,8 +219,8 @@ function makeBug(){
   else if(side===1){x=W;y=Math.random()*H;vx=-spd;vy=(Math.random()-0.5)*spd;}
   else if(side===2){x=Math.random()*W;y=H;vx=(Math.random()-0.5)*spd;vy=-spd;}
   else{x=0;y=Math.random()*H;vx=spd;vy=(Math.random()-0.5)*spd;}
-  const types=['🦟','🪲','🦗','🐛','🪳'];
-  return{x,y,vx,vy,r:20,type:types[Math.floor(Math.random()*types.length)],wobble:Math.random()*Math.PI*2};
+  const imgIndex=Math.floor(Math.random()*5);
+  return{x,y,vx,vy,r:22,imgIndex,wobble:Math.random()*Math.PI*2};
 }
 function spawnBugs(){while(bugs.length<getLv().bugs)bugs.push(makeBug());}
 
@@ -440,15 +386,26 @@ function drawLizard(){
 }
 
 function drawBugs(){
+  const size=slowActive?36:44;
   bugs.forEach(b=>{
     b.wobble+=0.12;
-    ctx.save();
-    ctx.font=(slowActive?'22':'28')+'px sans-serif';
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.translate(b.x,b.y+Math.sin(b.wobble)*3);
-    if(slowActive)ctx.globalAlpha=0.8;
-    ctx.fillText(b.type,0,0);
-    ctx.restore();
+    const img=bugImgs[b.imgIndex];
+    if(img&&img.complete&&img.naturalWidth>0){
+      ctx.save();
+      ctx.translate(b.x, b.y+Math.sin(b.wobble)*3);
+      // 進行方向に向く
+      if(b.vx<0)ctx.scale(-1,1);
+      ctx.drawImage(img,-size/2,-size/2,size,size);
+      ctx.restore();
+    } else {
+      // 画像未読込時のフォールバック（小さい円）
+      ctx.save();
+      ctx.fillStyle='#88cc44';
+      ctx.beginPath();
+      ctx.arc(b.x,b.y,12,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
   });
 }
 
@@ -474,7 +431,7 @@ function handleTap(e){
   if(!running)return;
   if(audioCtx.state==='suspended')audioCtx.resume();
   const pos=getPos(e);
-  const hitR=wideActive?42:32;
+  const hitR=wideActive?48:36;
   for(let i=bugs.length-1;i>=0;i--){
     const b=bugs[i];
     const dx=pos.x-b.x,dy=pos.y-b.y;
@@ -510,8 +467,7 @@ function endGame(){
   const prevBest=getRanking()[0]?.score||0;
   const newList=addScore(playerName,score);
   saveRanking(newList);
-  const isNewRecord=score>prevBest;
-  document.getElementById('new-record-msg').style.display=isNewRecord?'block':'none';
+  document.getElementById('new-record-msg').style.display=score>prevBest?'block':'none';
   document.getElementById('final-score').textContent=score;
   const msg=score<10?'🌱 もう一回チャレンジ！':score<25?'👍 なかなかうまい！':score<40?'🔥 すごい！名ハンター！':'👑 完璧！フトアゴの達人！';
   document.getElementById('result-msg').textContent=msg;
